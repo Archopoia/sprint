@@ -1,1 +1,1 @@
-ls -A | grep -v '^.$' | grep -v '^..$'
+ls -p --ignore=".*" | tr '\n' ', ' | sed 's/, $//'
