@@ -1,8 +1,11 @@
+#touch = create file
 touch a
 touch '!'
 touch '\\'
 touch '"'
+#mkdir = create dir
 mkdir '`'
+#copy X to Y
 cp '!' '`'
 
 
