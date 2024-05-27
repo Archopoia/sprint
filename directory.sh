@@ -1,2 +1,2 @@
-cd ~/sprint/theDirectory/left/down/beginning cat README
-cd ~/sprint/theDirectory/left/down/beginning pwd
+echo "cat README"
+echo "cd ~/sprint/theDirectory/left/down/beginning"
