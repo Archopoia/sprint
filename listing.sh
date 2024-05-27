@@ -1,1 +1,1 @@
-ls -p --ignore=".*" | tr '\n' ', ' | sed 's/, $//'
+ls -p -A | tr '\n' ', ' | sed 's/, $//'
