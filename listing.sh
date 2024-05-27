@@ -7,5 +7,5 @@
 # Use tr to replace newlines (\n) with commas + spaces
 # Use sed to remove the trailing comma and space at the end of the list
 #sed 's/, $//'
-ls -ptA | tr '\n' ', '
+ls -p -t -A --ignore=".*" | tr '\n' ', '
 
