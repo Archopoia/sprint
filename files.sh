@@ -1,7 +1,7 @@
 #touch = create file
 touch a
 touch '!'
-touch '\\'
+touch '\'
 touch '"'
 #mkdir = create dir
 mkdir '`'

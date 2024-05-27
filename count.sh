@@ -3,6 +3,7 @@
 # `echo -e` allows for \t (horizontal tab) and \v (vertical tab)
 
 # Store the count of files and directories
+# Variable = count, $ means it's going to be accessed
 count=$(find . -print | wc -l)
 
 # x5
