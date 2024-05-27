@@ -1,4 +1,4 @@
-# Prompt for the file to add
+# Prompt for the file to add. If "." push all
 read -p "Enter what to push: " files_to_add
 
 # Prompt for the commit message

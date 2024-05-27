@@ -1,4 +1,4 @@
-# `find . -print | wc -l` counts the total number of files and directories
+# `find . -print | wc -l` Find all files and directories (.), print them, and then count every line printed
 # `expr` to calculate
 # `echo -e` allows for \t (horizontal tab) and \v (vertical tab)
 
