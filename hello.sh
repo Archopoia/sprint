@@ -1,3 +1,3 @@
-$ bash hello.sh
-Hello huguesdepingon!
-$
+#!/bin/bash
+echo "Hello huguesdepingon!"
+
