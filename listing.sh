@@ -1,1 +1,1 @@
-ls -A
+ls -A | grep -v '^.$' | grep -v '^..$'
