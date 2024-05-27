@@ -1,2 +1,3 @@
-cat ~/sprint/theDirectory/left/down/beginning/README
-pwd
+cd ~/sprint/theDirectory/left/down/beginning
+cat README
+echo $(realpath .)
