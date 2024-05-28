@@ -1,8 +1,8 @@
-package sprint
+package main
 
 import (
 	"fmt"
-	"sprint/abacus"
+	"sprint"
 )
 
 // Divide function that calls Abacus and prints the results
