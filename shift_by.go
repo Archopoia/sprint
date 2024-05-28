@@ -1,11 +1,9 @@
 package sprint
 
 func ShiftBy(r rune, step int) rune {
-	s := int(r) + step
-	if s > 'z' {
-		return rune(s - 26)
-	} else if s < 'a' {
-		return rune(s + 26)
+	s := int(r)
+	if s >= 'a' && s <= 'z' {
+		s = ((s-'a'+step)%26+26)%26 + 'a'
 	}
 	return rune(s)
 }
