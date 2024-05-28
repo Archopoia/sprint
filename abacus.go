@@ -19,6 +19,6 @@ func Divide() {
 }
 
 // abacus function to execute Divide
-func sprint() {
+func main() {
 	Divide()
 }
