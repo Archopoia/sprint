@@ -9,7 +9,7 @@ func ShiftBy(r rune, step int) rune {
 }
 
 //r = the things we want to shift. Rune = int32
-//step = the number to shit, + or -
+//step = the number to shift, + or -
 //rune = the return TYPE of function, the shifted character itself
 //s = we convert the rune "r" into an int, in order to do some arithmetics on it
 //l5 = if between A & Z
