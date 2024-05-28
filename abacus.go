@@ -8,7 +8,7 @@ func Divider(a int, b int) int {
 	return a / b
 }
 
-// := declares & initialize a variable directly
+// := declares & initialize a variable directly.
 func Divide() {
 
 	result1 := Divider(8, 3)                     //file name . file's function name
