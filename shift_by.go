@@ -1,7 +1,7 @@
 package sprint
 
 func ShiftBy(r rune, step int) rune {
-	s := int(r) + steo
+	s := int(r) + step
 	if s > 'z' {
 		return rune(s - 26)
 	} else if s < 'a' {
