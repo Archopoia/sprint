@@ -1,4 +1,4 @@
-package main
+package abacus
 
 import (
 	"fmt"
@@ -18,7 +18,7 @@ func Divide() {
 	fmt.Printf("Abacus(9, 2)\n>> %d\n", result2)
 }
 
-// main function to execute Divide
-func main() {
+// abacus function to execute Divide
+func abacus() {
 	Divide()
 }
