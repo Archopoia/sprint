@@ -15,8 +15,3 @@ func Abacus(a int, b int) int {
 // 	result2 := sprint.Abacus(9, 2)
 // 	fmt.Printf("Abacus(9, 2)\n>> %d\n", result2)
 // }
-
-// // Main function to execute Divide
-// // func main() {
-// // 	Abacus()
-// // }
