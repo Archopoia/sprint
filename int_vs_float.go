@@ -9,11 +9,16 @@ func IntVsFloat(i int, f float32) string {
 	if i > fint {
 		return "Integer"
 	}
-	if f > iflo {
+	if i < fint {
 		return "Float"
 	}
+	if iflo < f {
+		return "Float"
+	}
+	if iflo > f {
+		return "Integer"
+	}
 	return "same"
-
 }
 
 // func sprint() {
