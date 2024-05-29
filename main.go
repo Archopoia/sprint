@@ -4,28 +4,27 @@ import (
 	"fmt"
 )
 
-
-func Doop(a int, op string, b int) int {
-	result := 0
-	if op == "+" {
-		result = a + b
-	} else if op == "-" {
-		result = a - b
-	} else if op == "/" {
-		if b == 0 {
-			result = 0
+func IsLeapYear(year int) bool {
+	if year % 4 == 0 {
+		if year % 100 == 0 && year % 400 == 1{
+			return false
 		}
-		result = a / b
-	} else if op == "*" {
-		result = a * b
-	} else if op == "%" {
-		result = a % b
-	}
-	return result
+		return true
+	} else {
+	return false
+}
 }
 
+
+
+
 func main() {
+	// Call AlphabetMastery and print the result.
+	fmt.Println("1:", IsLeapYear(2020)) //true
+	fmt.Println("1:", IsLeapYear(2021))
+	fmt.Println("1:", IsLeapYear(2022))
+	fmt.Println("1:", IsLeapYear(2023))
+	fmt.Println("1:", IsLeapYear(2024)) //true
+	fmt.Println("1:", IsLeapYear(2100)) //false
 
-
-	fmt.Println("+:", Doop(2, "+", 3))
 }
