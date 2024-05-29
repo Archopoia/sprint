@@ -11,22 +11,24 @@ func BetweenLimits(from, to rune) string {
 	if from > to {
 		for i := from - 1; i > to; i-- {
 			result += string(i)
+						fmt.Printf("1 Adding '%c' to result, current result: %s\n", i, result)
+
 		}
 
+	} else {
+		for i := from + 1; i < to; i++ {
+			result += string(i)
+						fmt.Printf("2 Adding '%c' to result, current result: %s\n", i, result)
+
+		}
+	}
 	return result
 }
 
 
-//l8, i is > from (from+1), then the loop stops if i is > to, i increase by 1 at each iteration starting from+1 to-1
-//for loops are Initialization | Condition | Post statement
-
 // func main() {
-// 	from := 'a'
-// 	to := 'f'
-// 	result := BetweenLimits(from, to)
-// 	fmt.Println(result) // Output: bcde
 
-// 	// Additional test cases
-// 	fmt.Println(BetweenLimits('F', 'A')) // Output: BCDE
-// 	fmt.Println(BetweenLimits('m', 'r')) // Output: nopq
+
+// 	fmt.Println("Inverted:", BetweenLimits('F', 'A'))
+// 	fmt.Println("Normal:", BetweenLimits('a', 'f'))
 // }
