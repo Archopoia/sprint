@@ -5,7 +5,11 @@ import (
 )
 
 func FindDividend(from, to, divisor int) int {
+
 	result := 0
+	if from > to || from && to < 0 {
+		result = -1
+	}
 	for i := from; i < to; i++ {
 		if i % divisor == 0 {
 			result = i
@@ -25,6 +29,9 @@ func main() {
 	// Call AlphabetMastery and print the result.
 	fmt.Println("1:", FindDividend(5, 17, 4))
 	fmt.Println("1:", FindDividend(10, 18, 9))
+	fmt.Println("1:", FindDividend(-90, 743, 14))
+	fmt.Println("1:", FindDividend(-14, -137, 67))
+	fmt.Println("1:", FindDividend(-14, -137, 67))
 
 
 }
