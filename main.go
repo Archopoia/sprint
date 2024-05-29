@@ -5,23 +5,27 @@ import (
 )
 
 
-func BetweenLimits(from, to rune) string {
-	var result string
-	if from > to {
-		from, to = to, from
+func Doop(a int, op string, b int) int {
+	result := 0
+	if op == "+" {
+		result = a + b
+	} else if op == "-" {
+		result = a - b
+	} else if op == "/" {
+		if b == 0 {
+			result = 0
 		}
-
-		for i := from + 1; i < to; i++ {
-			result += string(i)
-			fmt.Printf("2 Adding '%c' to result, current result: %s\n", i, result)
-		}
+		result = a / b
+	} else if op == "*" {
+		result = a * b
+	} else if op == "%" {
+		result = a % b
+	}
 	return result
 }
-
 
 func main() {
 
 
-	fmt.Println("normal:", BetweenLimits('f', 'j'))
-	fmt.Println("inverted:", BetweenLimits('j', 'f'))
+	fmt.Println("+:", Doop(2, "+", 3))
 }
