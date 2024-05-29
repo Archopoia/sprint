@@ -1,6 +1,7 @@
-package main
+package sprint
 
-import "fmt"
+
+// import "fmt"
 
 // Accumulate function to sum numbers up to n and print each number
 func Accumulate(n int) int {
@@ -15,7 +16,7 @@ func Accumulate(n int) int {
 	return 0
 }
 
-func main() {
-	n := Accumulate(4)
-	fmt.Println(n) // Output: 10
-}
+// func main() {
+// 	n := Accumulate(4)
+// 	fmt.Println(n) // Output: 10
+// }
