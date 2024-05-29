@@ -1,6 +1,6 @@
 package sprint
 
-import "fmt"
+// import "fmt"
 
 func IntVsFloat(i int, f float32) string {
 	iflo := float32(i)
@@ -16,8 +16,8 @@ func IntVsFloat(i int, f float32) string {
 
 }
 
-func sprint() {
-	fmt.Println(IntVsFloat(1, 3))
-	fmt.Println(IntVsFloat(3, 1))
-	fmt.Println(IntVsFloat(3, 3))
-}
+// func sprint() {
+// 	fmt.Println(IntVsFloat(1, 3))
+// 	fmt.Println(IntVsFloat(3, 1))
+// 	fmt.Println(IntVsFloat(3, 3))
+// }
