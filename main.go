@@ -1,17 +1,28 @@
-package sprint
+package main
 
-func CountDivisible(from, to, step, divisor int) int {
-	if step <= 0 || divisor == 0 {
-		return 0
-	}
+import (
+	"fmt"
+)
 
-	count := 0
-	for i := from; i < to; i += step {
+func FindDividend(from, to, divisor int) int {
+	result := 0
+	for i := from; i < to; i++ {
 		if i % divisor == 0 {
-			count++
+			result = i
+
 		}
 	}
 
-	return count
+	return result
 }
-//
+
+
+
+
+func main() {
+	// Call AlphabetMastery and print the result.
+	fmt.Println("1:", FindDividend(5, 17, 4))
+	fmt.Println("1:", FindDividend(10, 18, 9))
+
+
+}
