@@ -14,3 +14,4 @@ func CountDivisible(from, to, step, divisor int) int {
 
 	return count
 }
+//
