@@ -18,11 +18,14 @@ func IntVsFloat(i int, f float32) string {
 	if iflo > f {
 		return "Integer"
 	}
-	return "same"
+	return "Same"
 }
 
-// func sprint() {
-// 	fmt.Println(IntVsFloat(1, 3))
-// 	fmt.Println(IntVsFloat(3, 1))
-// 	fmt.Println(IntVsFloat(3, 3))
+// func main() {
+// 	fmt.Println(IntVsFloat(5, 5.0))
+// 	fmt.Println(IntVsFloat(-2, -2.0))
+// 	fmt.Println(IntVsFloat(-3, -3.5))
+// 	fmt.Println(IntVsFloat(-3, -2.5))
+// 	fmt.Println(IntVsFloat(3, 3.5))
+// 	fmt.Println(IntVsFloat(3, 2.5))
 // }

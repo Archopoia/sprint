@@ -1,8 +1,8 @@
-package main
+package sprint
 
 //if you want to test, change sprint to main. command is go run XXX
 
-import "fmt"
+// import "fmt"
 
 func Season(month string) string {
 	switch month {
@@ -19,8 +19,8 @@ func Season(month string) string {
 	}
 }
 
-func main() {
-	month := "hello, world"
-	result := Season(month)
-	fmt.Println(result)
-}
+// func main() {
+// 	month := "hello, world"
+// 	result := Season(month)
+// 	fmt.Println(result)
+// }
