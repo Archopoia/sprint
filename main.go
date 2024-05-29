@@ -2,17 +2,26 @@ package main
 
 import (
 	"fmt"
-	"sprint"
 )
 
-// Divide function that calls Abacus and prints the results
-// fmt's function printf, prints the abacus & number I directly wrote, then in place of %d will be printed result1 which is the function's total.
-// %d(ecimal) formats the next result into an integer in base 10, \n creates a newlines
-// := declares & initialize a variable directly.
-func main() {
-	result1 := abacus.Abacus(8, 3)
-	fmt.Printf("Abacus(8, 3)\n>> %d\n", result1)
 
-	result2 := abacus.Abacus(9, 2)
-	fmt.Printf("Abacus(9, 2)\n>> %d\n", result2)
+func BetweenLimits(from, to rune) string {
+	var result string
+	if from > to {
+		from, to = to, from
+		}
+
+		for i := from + 1; i < to; i++ {
+			result += string(i)
+			fmt.Printf("2 Adding '%c' to result, current result: %s\n", i, result)
+		}
+	return result
+}
+
+
+func main() {
+
+
+	fmt.Println("normal:", BetweenLimits('f', 'j'))
+	fmt.Println("inverted:", BetweenLimits('j', 'f'))
 }
