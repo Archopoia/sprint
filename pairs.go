@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func Pairs() {
+func Pairs(n int) string {
 	first := true
 
 	for num1 := 0; num1 <= 99; num1++ {
