@@ -12,7 +12,11 @@ func Countdown(n int) string {
 		if i == 0 {
 			result += intToString(i) + "!"
 		} else {
-			result += intToString(i) + ", "
+			if i-2 >= 0 {
+				result += intToString(i) + ", "
+			} else {
+				result += intToString(i) + ", 0!"
+			}
 		}
 	}
 	return result
