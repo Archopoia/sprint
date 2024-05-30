@@ -8,7 +8,7 @@ func Combinations() string {
 	result := ""
 	first := true
 
-	for i := 12; i <=789; i++ {
+	for i := 12; i <= 789; i++ {
 		n1 := i / 100       // First digit
 		n2 := (i / 10) % 10 // Second digit
 		n3 := i % 10        // Third digit
@@ -25,8 +25,16 @@ func Combinations() string {
 		if !first {
 			result += ", "
 		}
-		result += fmt.Sprintf("%03d", i)
+
+		if i < 10 {
+			result += "00" + string('0'+i)
+		} else if i < 100 {
+			result += "0" + string('0'+i/10) + string('0'+i%10)
+		} else {
+			result += string('0'+n1) + string('0'+n2) + string('0'+n3)
+		}
 		first = false
+
 		fmt.Printf("%03d\n", i)
 	}
 
