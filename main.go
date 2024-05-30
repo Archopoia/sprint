@@ -5,52 +5,32 @@ import (
 )
 
 func AlphaNumber(n int) string {
-	switch n {
-	case 0:
-		return "a"
-	case 1:
-		return "b"
-	case 2:
-		return "c"
-	case 3:
-		return "d"
-	case 4:
-		return "e"
-	case 5:
-		return "f"
-	case 6:
-		return "g"
-	case 7:
-		return "h"
-	case 8:
-		return "i"
-	case 9:
-		return "j"
-	case -1:
-		return "-b"
-	case -2:
-		return "-c"
-	case -3:
-		return "-d"
-	case -4:
-		return "-e"
-	case -5:
-		return "-f"
-	case -6:
-		return "-g"
-	case -7:
-		return "-h"
-	case -8:
-		return "-i"
-	case -9:
-		return "-j"
-	default:
-		return ""
+	if n == 0 {
+		return "0"
 	}
+
+	var str string
+	isNegative := false
+	if n < 0 {
+		isNegative = true
+		n = -n
+	}
+
+	for n > 0 {
+		digit := n % 10
+		str = string('0' + digit) + str
+		n = n / 10
+	}
+
+	if isNegative {
+		str = "-" + str
+	}
+
+	return str
 }
 
 func main() {
 	fmt.Println(AlphaNumber(7))
 		fmt.Println(AlphaNumber(-3))
-			fmt.Println(AlphaNumber(9))
+			fmt.Println(AlphaNumber(-2345))
 }
