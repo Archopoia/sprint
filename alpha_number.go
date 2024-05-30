@@ -1,11 +1,5 @@
 package sprint
 
-
-
-import (
-	"fmt"
-)
-
 func AlphaNumber(n int) string {
 	if n == 0 {
 		return "a"
