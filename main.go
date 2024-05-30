@@ -1,13 +1,10 @@
 package main
 
-import (
-	"fmt"
-)
 
 func Countdown(n int) string {
 	result := ""
-	for i := n; i >= 0; i-- {
-		result += intToString(i) //add i to the function transforming Int to Strings
+	for i := n; i >= 0; i -=2 {
+		result += intToString(i)
 		if i != 0 {
 			result += ", "
 		} else {
@@ -17,6 +14,7 @@ func Countdown(n int) string {
 	return result
 }
 
+// Helper function to convert integer to string
 func intToString(num int) string {
 	if num == 0 {
 		return "0"
@@ -33,9 +31,3 @@ func intToString(num int) string {
 	return str
 }
 				//How to convert an Int to a String without fmt ? Take the remainder of the number when divided by 10, converting it to a character, and appending it to the result string
-
-func main() {
-	fmt.Println(Countdown(7))
-		fmt.Println(Countdown(10))
-			fmt.Println(Countdown(9))
-}

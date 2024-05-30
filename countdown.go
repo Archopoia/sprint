@@ -3,8 +3,8 @@ package sprint
 
 func Countdown(n int) string {
 	result := ""
-	for i := n; i >= 0; i-- {
-		result += intToString(i) //add i to the function transforming Int to Strings
+	for i := n; i >= 0; i -=2 {
+		result += intToString(i)
 		if i != 0 {
 			result += ", "
 		} else {
@@ -14,6 +14,7 @@ func Countdown(n int) string {
 	return result
 }
 
+// Helper function to convert integer to string
 func intToString(num int) string {
 	if num == 0 {
 		return "0"
