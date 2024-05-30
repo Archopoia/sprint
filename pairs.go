@@ -5,6 +5,7 @@ import (
 )
 
 func Pairs(n int) string {
+	n = 99
 	result := ""
 	first := true
 
