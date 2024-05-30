@@ -4,25 +4,24 @@ import (
 	"fmt"
 )
 
-func Pairs() {
-	for num1 := 0; num1 <= 9; num1++ {
-		for num2 := 0; num2 <= 9; num2++ {
-			if num1 != num2 {
-				fmt.Print(num1, num2, " ")
+func Pairs(n int) string {
+	result := ""
+	first := true
+
+	for num1 := 0; num1 <= n; num1++ {
+		for num2 := num1 + 1; num2 <= n; num2++ {
+			if !first {
+				result += ", "
 			}
+			result += fmt.Sprintf("%02d %02d", num1, num2)
+			first = false
 		}
 	}
+
+	return result
 }
 
-
-
-
-
 func main() {
-
-	Pairs()
-	// Call AlphabetMastery and print the result.
-	fmt.Println("1:", Pairs())
-
-
+	result := Pairs(99)
+	fmt.Println(result)
 }
