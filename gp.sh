@@ -1,5 +1,5 @@
 # Prompt for the file to add. If "." push all
-read -p "Enter what to push: " files_to_add
+# read -p "Enter what to push: " files_to_add
 
 # Prompt for the commit message
 # read -p "Enter  commit message: " commit_message
