@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func Combinations(n int) string {
+func Combinations() string {
 	result := ""
 	first := true
 
