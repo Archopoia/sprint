@@ -21,17 +21,21 @@ func intToString(num int) string {
 	if num == 0 {
 		return "0"
 	}
+
 	str := ""
 	for num > 0 {
-		str = string('0'+(num%10)) + str
+		digit := num % 10
+		char := '0' + digit
+		str = string(char) + str
 		num /= 10
-				//How to convert an Int to a String without fmt ? Take the remainder of the number when divided by 10, converting it to a character, and appending it to the result string
 	}
+
 	return str
 }
-
+				//How to convert an Int to a String without fmt ? Take the remainder of the number when divided by 10, converting it to a character, and appending it to the result string
 
 func main() {
-	result := Countdown(7)
-	fmt.Println(result)
+	fmt.Println(Countdown(7))
+		fmt.Println(Countdown(10))
+			fmt.Println(Countdown(9))
 }
