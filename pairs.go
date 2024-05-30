@@ -5,7 +5,6 @@ import (
 )
 
 func Pairs(n int) string {
-	n = 99
 	result := ""
 	first := true
 
@@ -21,4 +20,9 @@ func Pairs(n int) string {
 
 	return result
 }
-//
+
+func sprint() {
+	n := 99 // Define the integer argument
+	result := Pairs(n) // Call Pairs with the integer argument
+	fmt.Println(result)
+}
