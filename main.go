@@ -4,11 +4,11 @@ import (
 	"fmt"
 )
 
-func Combinations(n int) string {
+func Combinations() string {
 	result := ""
 	first := true
 
-	for i := 0; i <= n; i++ {
+	for i := 12; i <= 789; i++ {
 		strNum := fmt.Sprintf("%03d", i) // Convert number to a "zero-padded string" (000). Also it HAD to be put before strNum otherwise it was undefined. "S"printf formats and returns a string WITHOUT printing it for real
 
 		n1 := strNum[0] // Take out the First digit as byte
@@ -36,6 +36,6 @@ func Combinations(n int) string {
 }
 
 func main() {
-	result := Combinations(999)
+	result := Combinations()
 	fmt.Println(result)
 }
