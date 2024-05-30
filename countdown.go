@@ -1,33 +1,46 @@
 package sprint
 
 
+
 func Countdown(n int) string {
+	if n < 0 || n > 9 {
+		return ""
+	}
+
 	result := ""
-	for i := n; i >= 0; i -=2 {
-		result += intToString(i)
-		if i != 0 {
-			result += ", "
+	for i := n; i >= 0; i -= 2 {
+		if i == 0 {
+			result += intToString(i) + "!"
 		} else {
-			result += "!"
+			result += intToString(i) + ", "
 		}
 	}
 	return result
 }
 
-// Helper function to convert integer to string
-func intToString(num int) string {
-	if num == 0 {
+func intToString(n int) string {
+	switch n {
+	case 0:
 		return "0"
+	case 1:
+		return "1"
+	case 2:
+		return "2"
+	case 3:
+		return "3"
+	case 4:
+		return "4"
+	case 5:
+		return "5"
+	case 6:
+		return "6"
+	case 7:
+		return "7"
+	case 8:
+		return "8"
+	case 9:
+		return "9"
+	default:
+		return ""
 	}
-
-	str := ""
-	for num > 0 {
-		digit := num % 10
-		char := '0' + digit
-		str = string(char) + str
-		num /= 10
-	}
-
-	return str
 }
-				//How to convert an Int to a String without fmt ? Take the remainder of the number when divided by 10, converting it to a character, and appending it to the result string
