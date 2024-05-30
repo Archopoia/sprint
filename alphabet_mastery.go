@@ -11,3 +11,10 @@ func AlphabetMastery(n int) string {
 	}
 	return result
 }
+
+// var sum string
+// if n > 26 { n=26 }
+// for i :=; i < n+97; i++ {
+// 	sum += string(rune(i))
+// }
+// return sum
