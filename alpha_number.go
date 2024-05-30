@@ -1,8 +1,5 @@
-package main
+package sprint
 
-import (
-	"fmt"
-)
 
 func AlphaNumber(n int) string {
 	switch n {
