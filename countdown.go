@@ -45,8 +45,9 @@ func intToString(n int) string {
 	case 9:
 		return "9"
 	case 10:
-		return "10"
+		return "10" // ex: 10, 8, 6, 4, 2, 0
 	default:
 		return ""
 	}
 }
+//instead you could JUST list all the countdonw
