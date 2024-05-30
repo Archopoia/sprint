@@ -22,7 +22,7 @@ func Pairs(n int) string {
 }
 
 func sprint() {
-	n := 99 // Define the integer argument
-	result := Pairs(n) // Call Pairs with the integer argument
+	n := 99
+	result := Pairs(n)
 	fmt.Println(result)
 }
