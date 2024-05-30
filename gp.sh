@@ -2,8 +2,9 @@
 read -p "Enter what to push: " files_to_add
 
 # Prompt for the commit message
-read -p "Enter  commit message: " commit_message
+# read -p "Enter  commit message: " commit_message
+#add $files_to_add & $commit_message to add & commit
 
-git add $files_to_add
-git commit -m "$commit_message"
+git add .
+git commit -m "auto acp"
 git push
