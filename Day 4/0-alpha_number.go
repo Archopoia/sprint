@@ -13,8 +13,9 @@ func AlphaNumber(n int) string {
 
 	result := ""
 	for n > 0 {
-		digit := n % 10 //gets the last digit of the number n.
-		result = digitToChar(digit) + result //converts this digit to the corresponding letter (a-j). The resulting character is added to the front of the result string.
+		remainder := n % 10 //gets the last digit of the number n.
+		char := string('a' + remainder) //converts this digit to the corresponding letter (a-j). The resulting character is added to the front of the result string.
+		result = char + result
 		n /= 10 //removes the last digit from n, effectively shifting the number to the right.
 	}
 
@@ -25,10 +26,6 @@ func AlphaNumber(n int) string {
 	return result
 }
 
-	// Convert digit to letter
-func digitToChar(d int) string {
-	return string('a' + d)
-}
 
 // First Iteration:
 

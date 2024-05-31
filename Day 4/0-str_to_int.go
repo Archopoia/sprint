@@ -1,0 +1,112 @@
+package sprint
+
+func StrToInt(s string) int {
+	result := 0
+	sign := 1
+	started := false
+
+	for i := 0; i < len(s); i++ {
+		ch := s[i]
+
+		if !started && ch == ' ' {
+			continue
+		}
+
+		if ch == '-' || ch == '+' {
+			if started {
+				return 0
+			}
+			started = true
+			if ch == '-' {
+				sign = -1
+			}
+			continue
+		}
+
+		if ch < '0' || ch > '9' {
+			if !started {
+				return 0
+			}
+			break
+		}
+
+		started = true
+		result = result*10 + int(ch-'0')
+	}
+
+	return sign * result
+}
+
+
+// First Iteration (i = 0):
+
+// Current character: '0'
+// Check if '0' is a digit: Yes ('0' >= '0' and '0' <= '9')
+// Convert character to integer: '0' - '0' = 0
+// Update result: result = result * 10 + 0 → result = 0 * 10 + 0 → result = 0
+// Second Iteration (i = 1):
+
+// Current character: '0'
+// Check if '0' is a digit: Yes
+// Convert character to integer: '0' - '0' = 0
+// Update result: result = result * 10 + 0 → result = 0 * 10 + 0 → result = 0
+// Third Iteration (i = 2):
+
+// Current character: '0'
+// Check if '0' is a digit: Yes
+// Convert character to integer: '0' - '0' = 0
+// Update result: result = result * 10 + 0 → result = 0 * 10 + 0 → result = 0
+// Fourth Iteration (i = 3):
+
+// Current character: '0'
+// Check if '0' is a digit: Yes
+// Convert character to integer: '0' - '0' = 0
+// Update result: result = result * 10 + 0 → result = 0 * 10 + 0 → result = 0
+// Fifth Iteration (i = 4):
+
+// Current character: '0'
+// Check if '0' is a digit: Yes
+// Convert character to integer: '0' - '0' = 0
+// Update result: result = result * 10 + 0 → result = 0 * 10 + 0 → result = 0
+// Sixth Iteration (i = 5):
+
+// Current character: '0'
+// Check if '0' is a digit: Yes
+// Convert character to integer: '0' - '0' = 0
+// Update result: result = result * 10 + 0 → result = 0 * 10 + 0 → result = 0
+// Seventh Iteration (i = 6):
+
+// Current character: '0'
+// Check if '0' is a digit: Yes
+// Convert character to integer: '0' - '0' = 0
+// Update result: result = result * 10 + 0 → result = 0 * 10 + 0 → result = 0
+// Eighth Iteration (i = 7):
+
+// Current character: '1'
+// Check if '1' is a digit: Yes
+// Convert character to integer: '1' - '0' = 1
+// Update result: result = result * 10 + 1 → result = 0 * 10 + 1 → result = 1
+// Ninth Iteration (i = 8):
+
+// Current character: '2'
+// Check if '2' is a digit: Yes
+// Convert character to integer: '2' - '0' = 2
+// Update result: result = result * 10 + 2 → result = 1 * 10 + 2 → result = 12
+// Tenth Iteration (i = 9):
+
+// Current character: '3'
+// Check if '3' is a digit: Yes
+// Convert character to integer: '3' - '0' = 3
+// Update result: result = result * 10 + 3 → result = 12 * 10 + 3 → result = 123
+// Eleventh Iteration (i = 10):
+
+// Current character: '4'
+// Check if '4' is a digit: Yes
+// Convert character to integer: '4' - '0' = 4
+// Update result: result = result * 10 + 4 → result = 123 * 10 + 4 → result = 1234
+// Twelfth Iteration (i = 11):
+
+// Current character: '5'
+// Check if '5' is a digit: Yes
+// Convert character to integer: '5' - '0' = 5
+// Update result: result = result * 10 + 5 → result = 1234 * 10 + 5 → result = 12345

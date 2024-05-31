@@ -1,12 +1,44 @@
 package sprint
 
 func ShiftBy(r rune, step int) rune {
-	s := int(r)
-	if s >= 'a' && s <= 'z' {
-		s = ((s-'a'+step)%26 + 'a'
+	NewP := (int(r)-'a'+step)%26
+	if NewP < 0 {
+		NewP +=26
 	}
-	return rune(s)
+	return rune(NewP+'a')
 }
+
+// int(r): Converts the rune r to its integer (Unicode) representation.
+// -'a': Subtracts the integer value of 'a' to normalize the character to a 0-based index. For example, 'a' becomes 0, 'b' becomes 1, and so on.
+// +step: Adds the shift step to the normalized value.
+// %26: Applies the modulo operation to wrap around within the 26 letters of the alphabet. This ensures that the result stays within the range of 0 to 25.
+
+// If NewP is negative after the modulo operation, adding 26 adjusts it to be within the valid range.
+
+// NewP+'a': Converts the 0-based index back to the corresponding lowercase letter by adding the integer value of 'a'.
+// rune(): Converts the integer value back to a rune (character) to be returned.
+
+// 	// Calculate the base position of 'a' which is 97 in ASCII
+// 	base := int('a')
+
+// 	// Calculate the new position with wrapping
+// 	newPosition := (int(r) - base + step) % 26
+
+// 	// Adjust if the newPosition is negative (for negative steps)
+// 	if newPosition < 0 {
+// 		newPosition += 26
+// 	}
+
+// 	// Return the shifted character as a rune
+// 	return rune(base + newPosition)
+// }
+// func ShiftBy(r rune, step int) rune {
+// 	s := int(r)
+// 	if s >= 'a' && s <= 'z' {
+// 		s = ((s-'a'+step)%26 + 'a')
+// 	}
+// 	return rune(s)
+// }
 
 //r = the things we want to shift. Rune = int32
 //step = the number to shift, + or -

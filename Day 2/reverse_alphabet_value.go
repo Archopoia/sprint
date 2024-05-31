@@ -1,16 +1,17 @@
 package sprint
 
 func ReverseAlphabetValue(ch rune) rune {
-	s := int(ch)
-	if s >= 'a' && s <= 'z' {
-		// Calculate the reversed alphabet position for lowercase letters
-		s = 'z' - (s - 'a')
-	} else if s >= 'A' && s <= 'Z' {
-		// Calculate the reversed alphabet position for uppercase letters
-		s = 'Z' - (s - 'A')
-	}
-	return rune(s)
+	return 'z' -ch + 'a'
 }
+// 	if ch >= 'a' && ch <= 'z' {
+// 		// Calculate the reversed alphabet position for lowercase letters
+// 		ch = 'z' - (ch - 'a')
+// 	} else if ch >= 'A' && ch <= 'Z' {
+// 		// Calculate the reversed alphabet position for uppercase letters
+// 		ch = 'Z' - (ch - 'A')
+// 	}
+// 	return ch
+// }
 
 //r = the things we want to shift. Rune = int32
 //step = the number to shift, + or -

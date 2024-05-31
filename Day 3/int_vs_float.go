@@ -3,23 +3,33 @@ package sprint
 // import "fmt"
 
 func IntVsFloat(i int, f float32) string {
-	iflo := float32(i)
-	fint := int(f)
-
-	if i > fint {
+	if float32(i) > f {
 		return "Integer"
-	}
-	if i < fint {
+	} else if float32(i) < f {
 		return "Float"
+	} else {
+		return "Same"
 	}
-	if iflo < f {
-		return "Float"
-	}
-	if iflo > f {
-		return "Integer"
-	}
-	return "Same"
 }
+
+
+// 	iflo := float32(i)
+// 	fint := int(f)
+
+// 	if i > fint {
+// 		return "Integer"
+// 	}
+// 	if i < fint {
+// 		return "Float"
+// 	}
+// 	if iflo < f {
+// 		return "Float"
+// 	}
+// 	if iflo > f {
+// 		return "Integer"
+// 	}
+// 	return "Same"
+// }
 
 // func main() {
 // 	fmt.Println(IntVsFloat(5, 5.0))
