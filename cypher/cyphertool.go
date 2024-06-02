@@ -119,8 +119,6 @@ func decrypt_rot13(s string) string {
 	return rot13(s)
 }
 
-// Apply ROT13 algorithm
-
 // Encrypt the message with reverse
 func encrypt_reverse(s string) string {
 	return reverse(s)
