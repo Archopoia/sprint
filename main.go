@@ -5,21 +5,41 @@ import (
 )
 
 
-func GenerateRange(min, max int) []int {
-	var result []int
-	if min >= max {
-		return nil
-	}
-	for i := min; i<max; i++{
-		result = append(result, i)
-	}
-	return result
+func BalanceOut(arr []bool) []bool {
+    var result []bool
+    Ts := 0
+    Fs := 0
+
+    // Count the number of true and false values in the array
+    for _, value := range arr {
+        if value { // This is equivalent to if value == true
+            Ts++
+        } else {
+            Fs++
+        }
+    }
+
+    // Append the existing elements to the result
+    result = append(result, arr...)
+
+    // Calculate the difference and append the appropriate number of true or false values
+    if Ts > Fs {
+        toAdd := Ts - Fs
+        for i := 0; i < toAdd; i++ {
+            result = append(result, false)
+        }
+    } else {
+        toAdd := Fs - Ts
+        for i := 0; i < toAdd; i++ {
+            result = append(result, true)
+        }
+    }
+
+    return result
 }
 
-
 func main() {
-	fmt.Println(GenerateRange(15, 34))
-	fmt.Println(GenerateRange(12, 6))
+	fmt.Println(BalanceOut([]bool{true, false, false, false}))
 
 }
 
