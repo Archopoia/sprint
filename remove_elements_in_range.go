@@ -17,6 +17,14 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
 		to = length - 1
 	}
 
+	// Create the result array
+	var result []float64
+
+	// Append elements before the 'from' index and after the 'to' index
+	result = append(result, arr[:from]...)
+	if to+1 < length {
+		result = append(result, arr[to+1:]...)
+	}
 
 	return result
 }
