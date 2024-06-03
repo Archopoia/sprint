@@ -5,22 +5,20 @@ import (
 )
 
 
-func Countdown(n int) string {
-	var endStr string
-	for ; n > 0; n -= 2 {
-		if n > 0 {
-			nowRune := rune('0' + n)
-			endStr += string(nowRune)
-		}
+func GenerateRange(min, max int) []int {
+	result := []int
+	if min >= max {
+		return nil
 	}
-	endStr += "0!"
-	return endStr
+	for i := min; i<max; i++{
+		result+=i
+	}
 }
 
 
 func main() {
-	fmt.Println(Countdown(15))
-	fmt.Println(Countdown(9))
+	fmt.Println(GenerateRange(15, 34))
+	fmt.Println(GenerateRange(12, 6))
 
 }
 
