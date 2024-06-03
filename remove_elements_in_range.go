@@ -33,7 +33,7 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
         result = append(result, arr[i])
     }
 
-    // Append elements from the to index onward.
+    // Append elements from the to index onward
     for i := to; i < n; i++ {
         result = append(result, arr[i])
     }
