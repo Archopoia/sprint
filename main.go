@@ -6,13 +6,14 @@ import (
 
 
 func GenerateRange(min, max int) []int {
-	result := []int
+	var result []int
 	if min >= max {
 		return nil
 	}
 	for i := min; i<max; i++{
-		result+=i
+		result = append(result, i)
 	}
+	return result
 }
 
 
