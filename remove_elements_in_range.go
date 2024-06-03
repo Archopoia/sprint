@@ -22,6 +22,11 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
 		from, to = to, from
 	}
 
+	// If the entire array is to be removed, return an empty slice
+	if from == 0 && to == length-1 {
+		return []float64{}
+	}
+
 	// Create the result array
 	var result []float64
 
