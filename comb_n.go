@@ -42,15 +42,8 @@ func CombN(n int) string {
 
 // formatResults formats a slice of strings into a single string with each combination separated by a comma.
 func formatResults(results []string) string {
-	// Join the results slice into a single string separated by ", "
-	var formatted string
-	for i, result := range results {
-		if i > 0 {
-			formatted += ", "
-		}
-		formatted += result
-	}
-	return formatted
+	// Using fmt.Sprintf to format the results efficiently
+	return fmt.Sprintf("%s", results)
 }
 
 
