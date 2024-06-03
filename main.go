@@ -4,24 +4,17 @@ import (
 	"fmt"
 )
 
-//2D array = rows & columns [2][3] = [1,2,3][1,2,3]
-func FilterBySum(arr [][]int, limit int) [][]int {
-	result := [][]int
-
-    // Iterate over the rows
-    for i := 0; i < len(arr); i++ {
-        sum := 0
-        // Iterate over the columns
-        for j := 0; j < len(arr[i]); j++ {
-            sum += arr[i][j]
-			if sum >= limit {
-				result = append(result, sum)
+func SortIntegerTable(table []int) []int {
+	n := len(table) //This is the length of the slice
+	for i := 0; i < n-1; i++ {
+		for j := 0; j < n-i-1; j++ {
+			if table[j] > table[j+1] {
+				// Swap table[j] and table[j+1]
+				table[j], table[j+1] = table[j+1], table[j]
 			}
-        }
-        // Store the sum of the current row
-
-    }
-	return result
+		}
+	}
+	return table
 }
 
 
