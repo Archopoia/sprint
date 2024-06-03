@@ -28,7 +28,7 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
 	// Append elements before the 'from' index and after the "to" index
 	result = append(result, arr[:from]...) //arr[:from]... = slice of the original array that includes all elements up to "from". Appends this to "result"
 	if to+1 < length { // checks if there are elements after the "to" index
-		result = append(result, arr[to+1:]...) //arr[to+1:]... == slice including all elements after "to"
+		result = append(result, arr[to+1:]...) //arr[to+1:]... == slice including all elements after "to".
 	}
 
 	return result
