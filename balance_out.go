@@ -14,7 +14,7 @@ func BalanceOut(arr []bool) []bool {
         }
     }
 
-    // Append the existing elements to the result
+    // Append the existing elements to the result - That's what I missed
     result = append(result, arr...)
 
     // Calculate the difference and append the appropriate number of true or false values

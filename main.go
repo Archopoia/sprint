@@ -4,42 +4,30 @@ import (
 	"fmt"
 )
 
+//2D array = rows & columns [2][3] = [1,2,3][1,2,3]
+func FilterBySum(arr [][]int, limit int) [][]int {
+	result := [][]int
 
-func BalanceOut(arr []bool) []bool {
-    var result []bool
-    Ts := 0
-    Fs := 0
-
-    // Count the number of true and false values in the array
-    for _, value := range arr {
-        if value { // This is equivalent to if value == true
-            Ts++
-        } else {
-            Fs++
+    // Iterate over the rows
+    for i := 0; i < len(arr); i++ {
+        sum := 0
+        // Iterate over the columns
+        for j := 0; j < len(arr[i]); j++ {
+            sum += arr[i][j]
+			if sum >= limit {
+				result = append(result, sum)
+			}
         }
+        // Store the sum of the current row
+
     }
-
-    // Append the existing elements to the result
-    result = append(result, arr...)
-
-    // Calculate the difference and append the appropriate number of true or false values
-    if Ts > Fs {
-        toAdd := Ts - Fs
-        for i := 0; i < toAdd; i++ {
-            result = append(result, false)
-        }
-    } else {
-        toAdd := Fs - Ts
-        for i := 0; i < toAdd; i++ {
-            result = append(result, true)
-        }
-    }
-
-    return result
+	return result
 }
 
+
+
 func main() {
-	fmt.Println(BalanceOut([]bool{true, false, false, false}))
+	fmt.Println(FilterBySum([][]int{{1, 2, 3}, {2, 3, 4}, {3, 4, 5}}, 9))
 
 }
 
