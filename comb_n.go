@@ -5,100 +5,84 @@ import (
 )
 
 
-// CombN is a function that generates all possible combinations of n digits and returns them as a formatted string.
+// CombN generates all possible combinations of n digits and returns them as a formatted string.
 func CombN(n int) string {
-	// Declaring a slice to store the combinations.
-	var results []string
-	// Calling the Combinations function to populate the results slice.
-	Combinations(n, "", &results)
-	// Formatting the results and returning the formatted string.
+	// Handle edge cases where n is less than or equal to 0
+	if n <= 0 {
+		return ""
+	}
+
+	// Initialize variables
+	var results []string //results is an empty slice that will store the combinations.
+	var prefix []byte //prefix is an empty byte slice used to build the current combination.
+
+	// Recursive function to generate combinations
+// This defines a recursive function Combinations that generates combinations.
+// If n is 0, it means a complete combination is formed, and it is appended to results.
+// Otherwise, it iterates through the digits '0' to '9', appending each digit to prefix, and recursively calling Combinations with n-1.
+	var Combinations func(int)
+	Combinations = func(n int) {
+		if n == 0 {
+			results = append(results, string(prefix))
+			return
+		}
+		for num := byte('0'); num <= '9'; num++ {
+			prefix = append(prefix, num)
+			Combinations(n - 1)
+			prefix = prefix[:len(prefix)-1]
+		}
+	}
+
+	// Start generating combinations
+	Combinations(n)
+
+	// Format results into a single string
 	return formatResults(results)
 }
 
-// Combinations is a recursive function that generates combinations of digits.
-// It takes an integer n (number of digits to generate), a prefix (current combination being built),
-// and a pointer to a slice of strings to store the results.
-func Combinations(n int, prefix string, results *[]string) {
-	// Base case: if n is 0, add the current prefix to the results slice and return.
-	if n == 0 {
-		*results = append(*results, prefix)
-		return
-	}
-	// Loop through numbers 0 to 9 to generate new combinations.
-	for num := 0; num < 10; num++ {
-		// Creating a new prefix by appending the current number to the existing prefix.
-		newPrefix := prefix + fmt.Sprintf("%d", num)
-		// Recursively calling Combinations with n-1 and the new prefix.
-		Combinations(n-1, newPrefix, results)
-	}
-}
-
-// formatResults is a function that formats a slice of strings into a single string,
-// with each combination separated by a comma and a space.
+// formatResults formats a slice of strings into a single string with each combination separated by a comma.
 func formatResults(results []string) string {
-	// Declaring a variable to store the formatted string.
+	// Join the results slice into a single string separated by ", "
 	var formatted string
-	// Looping through the results slice.
 	for i, result := range results {
-		// Adding a comma and a space before each element except the first one.
 		if i > 0 {
 			formatted += ", "
 		}
-		// Adding the current result to the formatted string.
 		formatted += result
 	}
-	// Returning the formatted string.
 	return formatted
 }
 
 
+// Detailed Recursive Steps (n = 2):
+// First Call (n = 2):
 
-// First Call to Combinations(2, "", &results)
+// prefix = [] (empty)
+// Loop through num = '0' to '9'.
+// Second Call (n = 1):
 
-// n is not 0, so it enters the for loop, iterating num from 0 to 9.
-// First Iteration with num = 0
+// For num = '0', prefix = ['0']
+// Loop through num = '0' to '9'.
+// Third Call (n = 0):
 
-// newPrefix becomes "0".
-// Combinations(1, "0", &results) is called recursively.
-// Second Call to Combinations(1, "0", &results)
+// For num = '0', prefix = ['0', '0']
+// Append string(prefix) -> "00" to results.
+// Backtrack to prefix = ['0'].
+// Continue Loop for Second Call:
 
-// n is still not 0, so it enters the for loop again, iterating num from 0 to 9.
-// First Iteration with num = 0 (Nested Loop)
+// For num = '1', prefix = ['0', '1']
 
-// newPrefix becomes "00".
-// Combinations(0, "00", &results) is called recursively.
-// Third Call to Combinations(0, "00", &results)
+// Append "01" to results.
 
-// Now n is 0, so "00" is appended to results.
-// results now contains ["00"].
-// Back to Second Call
+// Backtrack to prefix = ['0'].
 
-// The loop continues with num = 1.
-// newPrefix becomes "01".
-// Combinations(0, "01", &results) is called.
-// Fourth Call to Combinations(0, "01", &results)
+// Repeat until all combinations with prefix '0' are generated.
 
-// n is 0, so "01" is appended to results.
-// results now contains ["00", "01"].
-// Continuing Nested Loop
+// First Call Continues:
 
-// This process repeats for num from 2 to 9, generating "02", "03", ..., "09".
-// After the loop completes, results contains ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09"].
-// Back to First Call
+// For num = '1', prefix = ['1']
+// Loop through num = '0' to '9' and repeat similar steps.
+// Continue until all combinations (00 to 99) are generated.
 
-// The loop continues with num = 1, and newPrefix becomes "1".
-// Combinations(1, "1", &results) is called.
-// Repeating Process for Prefix "1"
-
-// This process repeats similarly, generating "10", "11", ..., "19".
-// After this, results contains ["00", "01", ..., "09", "10", "11", ..., "19"].
-// Continuing Loop in First Call
-
-// This process repeats for num from 2 to 9, generating combinations like "20", "21", ..., "29", "30", ..., "99".
-// Final Results
-
-// After all iterations, results contains all 2-digit combinations from "00" to "99".
-// Formatting Results
-
-// formatResults(results) is called to format the combinations.
-// It loops through results and constructs a single string with combinations separated by ", ".
+// It concatenates all combinations into a single string separated by ", ".
+// For n = 2, the result will be: "00, 01, 02, ..., 98, 99".
