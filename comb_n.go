@@ -5,77 +5,96 @@ import (
 )
 
 
-// CombN generates all possible combinations of n digits and returns them as a formatted string.
-func CombN(n int) string {
-	// Handle edge cases where n is less than or equal to 0
-	if n <= 0 {
-		return ""
-	}
+func CombN(n int) []string {
+	// Initial result slice to hold all combinations
+	var result []string
 
-	// Initialize variables
-	var results []string //results is an empty slice that will store the combinations.
-	var prefix []byte //prefix is an empty byte slice used to build the current combination.
-
-	// Recursive function to generate combinations
-// This defines a recursive function Combinations that generates combinations.
-// If n is 0, it means a complete combination is formed, and it is appended to results.
-// Otherwise, it iterates through the digits '0' to '9', appending each digit to prefix, and recursively calling Combinations with n-1.
-	var Combinations func(int)
-	Combinations = func(n int) {
-		if n == 0 {
-			results = append(results, string(prefix))
+	// Helper function to generate combinations recursively
+	var generateComb func(start, length int, current string)
+	generateComb = func(start, length int, current string) {
+		// Base case: if the current combination is of the desired length, add it to the result
+		if length == 0 {
+			result = append(result, current)
 			return
 		}
-		for num := byte('0'); num <= '9'; num++ {
-			prefix = append(prefix, num)
-			Combinations(n - 1)
-			prefix = prefix[:len(prefix)-1]
+
+		// Recursive case: iterate through digits and build combinations
+		for i := start; i <= 9; i++ {
+			generateComb(i+1, length-1, current+fmt.Sprint(i))
 		}
 	}
 
-	// Start generating combinations
-	Combinations(n)
+	// Start the recursive generation with an empty string and the full length n
+	generateComb(0, n, "")
 
-	// Format results into a single string
-	return formatResults(results)
+	return result
 }
 
-// formatResults formats a slice of strings into a single string with each combination separated by a comma.
-func formatResults(results []string) string {
-	// Using fmt.Sprintf to format the results efficiently
-	return fmt.Sprintf("%s", results)
-}
+// Recursive Function:
+
+// generateComb takes three parameters: start (the current digit to start from), length (remaining length of the combination to be generated), and current (the current combination being built).
+// If length is 0, it means we have built a combination of the required length, so we add it to the result.
+// Otherwise, we iterate from start to 9, appending each digit to the current combination and recursively calling generateComb with updated parameters: the next digit (i+1), reduced length (length-1), and updated combination (current + fmt.Sprint(i)).
+// Calling the Function:
+
+// The recursive function is initially called with start as 0, the desired length n, and an empty current string.
+// Output:
+
+// The CombN function returns the result slice containing all valid combinations.
+// The main function demonstrates usage by calling CombN with different values and printing the results.
 
 
-// Detailed Recursive Steps (n = 2):
-// First Call (n = 2):
+// First Call to generateComb:
 
-// prefix = [] (empty)
-// Loop through num = '0' to '9'.
-// Second Call (n = 1):
+// generateComb(0, 3, "") is called to start the process.
+// start is 0, length is 3, and current is an empty string "".
+// Recursive Calls:
 
-// For num = '0', prefix = ['0']
-// Loop through num = '0' to '9'.
-// Third Call (n = 0):
+// First Level:
 
-// For num = '0', prefix = ['0', '0']
-// Append string(prefix) -> "00" to results.
-// Backtrack to prefix = ['0'].
-// Continue Loop for Second Call:
+// We loop i from 0 to 9:
+// For i = 0:
+// Call generateComb(1, 2, "0") (next digit, reduced length, updated combination).
+// For i = 1:
+// Call generateComb(2, 2, "1").
+// Continue similarly for i = 2 to i = 9.
+// Second Level (for i = 0):
 
-// For num = '1', prefix = ['0', '1']
+// In generateComb(1, 2, "0"):
+// Loop i from 1 to 9:
+// For i = 1:
+// Call generateComb(2, 1, "01").
+// For i = 2:
+// Call generateComb(3, 1, "02").
+// Continue similarly for i = 3 to i = 9.
+// Third Level (for i = 0, i = 1):
 
-// Append "01" to results.
+// In generateComb(2, 1, "01"):
+// Loop i from 2 to 9:
+// For i = 2:
+// Call generateComb(3, 0, "012").
+// For i = 3:
+// Call generateComb(4, 0, "013").
+// Continue similarly for i = 4 to i = 9.
+// When length is 0, combinations are added to result:
+// generateComb(3, 0, "012") adds "012" to result.
+// generateComb(4, 0, "013") adds "013" to result.
+// Continue similarly until generateComb(10, 0, "019") adds "019" to result.
+// Third Level (for i = 0, i = 2):
 
-// Backtrack to prefix = ['0'].
+// In generateComb(3, 1, "02"):
+// Loop i from 3 to 9:
+// For i = 3:
+// Call generateComb(4, 0, "023").
+// For i = 4:
+// Call generateComb(5, 0, "024").
+// Continue similarly for i = 5 to i = 9.
+// When length is 0, combinations are added to result:
+// generateComb(4, 0, "023") adds "023" to result.
+// generateComb(5, 0, "024") adds "024" to result.
+// Continue similarly until generateComb(10, 0, "029") adds "029" to result.
+// This process continues for each digit, ensuring all valid combinations are added.
 
-// Repeat until all combinations with prefix '0' are generated.
+// Completion:
 
-// First Call Continues:
-
-// For num = '1', prefix = ['1']
-// Loop through num = '0' to '9' and repeat similar steps.
-// Continue until all combinations (00 to 99) are generated.
-
-// It concatenates all combinations into a single string separated by ", ".
-// For n = 2, the result will be: "00, 01, 02, ..., 98, 99".
+// Once all recursive calls are complete, result will contain all combinations of length 3 with ascending digits.
