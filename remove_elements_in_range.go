@@ -17,6 +17,11 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
 		to = length - 1
 	}
 
+	// So that the indices are always in the correct order
+	if from > to {
+		from, to = to, from
+	}
+
 	// Create the result array
 	var result []float64
 
