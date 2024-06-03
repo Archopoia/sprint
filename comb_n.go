@@ -1,8 +1,8 @@
 package sprint
 
-// import (
-// 	"fmt"
-// )
+import (
+	"fmt"
+)
 
 
 // CombN generates all possible combinations of n digits and returns them as a formatted string.
