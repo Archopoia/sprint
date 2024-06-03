@@ -61,6 +61,7 @@ func StrToInt(s string) int {
 // End of loop. sign * result = 1 * 8 = 8.
 // StrToInt("8") returns 8.
 // 8 is appended to result in BulkAtoi.
+
 // Second Element: "kood"
 
 // StrToInt("kood") is called.
@@ -70,6 +71,7 @@ func StrToInt(s string) int {
 // 'k' is not a digit. started is false, so return 0.
 // StrToInt("kood") returns 0.
 // 0 is appended to result in BulkAtoi.
+
 // Third Element: "-13"
 
 // StrToInt("-13") is called.
