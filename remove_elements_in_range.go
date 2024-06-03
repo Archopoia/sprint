@@ -1,5 +1,6 @@
 package sprint
 
+// and returns the resulting modified array.
 func RemoveElementsInRange(arr []float64, from, to int) []float64 {
 	// Ensure that from is less than or equal to to
 	if from > to {
@@ -10,18 +11,17 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
 	if from < 0 {
 		from = 0
 	}
-	if to > len(arr) {
-		to = len(arr)
-	}
-
-	// Remove elements between from and to (inclusive from, exclusive to)
-	if from > len(arr) {
+	if from >= len(arr) {
 		from = len(arr)
 	}
 	if to < 0 {
 		to = 0
 	}
+	if to > len(arr) {
+		to = len(arr)
+	}
 
+	// Remove elements between from and to (inclusive from, exclusive to)
 	result := append(arr[:from], arr[to:]...)
 
 	return result
