@@ -3,7 +3,12 @@ package sprint
 func RemoveElementsInRange(arr []float64, from, to int) []float64 {
     n := len(arr)
 
-    // If from or to are beyond the bounds, adjust them accordingly
+    // If both indices are out of bounds or their range covers the entire array, return an empty array
+    if (from >= n && to >= n) || (from < 0 && to < 0) {
+        return []float64{}
+    }
+
+    // Handle negative indices and indices beyond the array length
     if from < 0 {
         from = 0
     } else if from >= n {
@@ -18,11 +23,6 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
     // Ensure from is less than or equal to to
     if from > to {
         from, to = to, from
-    }
-
-    // Handle cases where the entire array is removed
-    if from >= n || to <= 0 {
-        return []float64{}
     }
 
     // Create a new array to store the result
