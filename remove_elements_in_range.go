@@ -12,7 +12,7 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
 		from = 0
 	}
 	if to >= len(arr) {
-		to = len(arr) - 1
+		to = len(arr)
 	}
 
 	// Remove elements between from and to (inclusive from, exclusive to (...))
