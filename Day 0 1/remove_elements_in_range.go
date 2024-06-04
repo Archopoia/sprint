@@ -2,6 +2,8 @@ package sprint
 
 func RemoveElementsInRange(arr []float64, from, to int) []float64 {
     n := len(arr)
+    // Create a new array to store the result
+    var result []float64
 
     // Adjust indices to be within valid bounds
     if from < 0 {
@@ -24,9 +26,6 @@ func RemoveElementsInRange(arr []float64, from, to int) []float64 {
     if from == 0 && to >= n {
         return []float64{}
     }
-
-    // Create a new array to store the result
-    var result []float64
 
     // Append elements before the from index
     for i := 0; i < from; i++ {

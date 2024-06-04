@@ -5,27 +5,27 @@ import (
 )
 
 
+// generateComb generates combinations recursively and adds them to the result slice.
+func generateComb(start, length int, current string, result *[]string) {
+	// Base case: if the current combination is of the desired length, add it to the result
+	if length == 0 {
+		*result = append(*result, current)
+		return
+	}
+
+	// Recursive case: iterate through digits and build combinations
+	for i := start; i <= 9; i++ {
+		generateComb(i+1, length-1, current+fmt.Sprint(i), result)
+	}
+}
+
+// CombN returns all combinations of length n composed of digits 0-9.
 func CombN(n int) []string {
 	// Initial result slice to hold all combinations
 	var result []string
 
-	// Helper function to generate combinations recursively
-	var generateComb func(start, length int, current string)
-	generateComb = func(start, length int, current string) {
-		// Base case: if the current combination is of the desired length, add it to the result
-		if length == 0 {
-			result = append(result, current)
-			return
-		}
-
-		// Recursive case: iterate through digits and build combinations
-		for i := start; i <= 9; i++ {
-			generateComb(i+1, length-1, current+fmt.Sprint(i))
-		}
-	}
-
 	// Start the recursive generation with an empty string and the full length n
-	generateComb(0, n, "")
+	generateComb(0, n, "", &result)
 
 	return result
 }

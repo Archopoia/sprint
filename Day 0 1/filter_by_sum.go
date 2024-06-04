@@ -9,7 +9,7 @@ func FilterBySum(arr [][]int, limit int) [][]int {
         sum := 0
         // Iterate over the columns
         for j := 0; j < len(arr[i]); j++ {
-            sum += arr[i][j]
+            sum += arr[i][j] //ajoute tous les éléments J de l'array I
         }
         // Check if the sum of the current row meets the limit
         if sum >= limit {
