@@ -4,21 +4,22 @@ import (
 	"fmt"
 )
 
-func StrReverse(s string) string {
-	// Function to invert the input string
-	runes := []rune(s)
-	// Convert the string to a slice of runes
-	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
-		// Swap the runes at the beginning and end, moving towards the center
-		runes[i], runes[j] = runes[j], runes[i]
+func IsLower(s string) bool {
+ var result bool
+	for _, r := range s { //translate the whole string into runes
+	if r >= 97 && r <= 123 {
+		result =true
+	} else {
+		result =false
 	}
-	return string(runes)
-	// Convert the runes back to a string and return
+}
+return result
 }
 
 
 func main() {
-	fmt.Println(StrLength("Hello World!"))
+	fmt.Println(IsLower("hello!"))
+	fmt.Println(IsLower("hello"))
 
 }
 
