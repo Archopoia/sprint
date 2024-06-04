@@ -4,15 +4,16 @@ import (
 	"fmt"
 )
 
-func GetFirstRune(s string) rune {
-stringValue := "A"
-runeValue := []rune(stringValue)[0]
+func NRune(s string, i int) rune {
+
+	runeValue := []rune(s)[i]
+	return runeValue
 }
 
 
 
 func main() {
-	fmt.Println(GetFirstRune(z))
+	fmt.Println(NRune("abcde", 3))
 
 }
 
