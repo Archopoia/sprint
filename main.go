@@ -4,14 +4,31 @@ import (
 	"fmt"
 )
 
-func StrConcatWith(strs []string, sep string) string {
 
+func SplitWhitespaces(s string) []string {
+	var words []string
+	wordStart := 0
+
+	for i, ch := range s {
+		if ch == ' ' || ch == '\t' || ch == '\n' {
+			if i > wordStart {
+				words = append(words, s[wordStart:i])
+			}
+			wordStart = i + 1
+		}
+	}
+
+	// Add the last word (if any)
+	if wordStart < len(s) {
+		words = append(words, s[wordStart:])
+	}
+
+	return words
 }
 
 
 func main() {
-	toConcat := []string{"Hello!", " How", " are", " you?"}
-	fmt.Println(StrConcatWith(toConcat, ":"))
+	fmt.Println(SplitWhitespaces("Hello how are you?"))
 
 }
 
