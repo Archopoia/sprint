@@ -31,7 +31,7 @@ func ConvertAnyToAny(nbr, baseFrom, baseTo string) string {
 		return string(baseTo[0])
 	}
 
-	result := "" // Initialize the result string.
+	result := "" // Initialize the result string
 	for base10Value > 0 {
 		// Find the remainder when dividing by the target base, which gives the next digit.
 		remainder := base10Value % toBase
