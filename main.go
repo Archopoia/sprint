@@ -7,7 +7,7 @@ import (
 func IsLower(s string) bool {
  var result bool
 	for _, r := range s { //translate the whole string into runes
-	if r >= 98 && r <= 123 {
+	if r >= 98 && r <= 'z' {
 		result =true
 	} else {
 		result =false
