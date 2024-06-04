@@ -4,23 +4,14 @@ import (
 	"fmt"
 )
 
-func IsLower(s string) bool {
- var result bool
-	for _, r := range s { //translate the whole string into runes
-		if r > 96 && r < 123 {
-			result =true
-		} else {
-			result =false
-		}
-	}
-	return result
+func StrConcatWith(strs []string, sep string) string {
+
 }
 
 
 func main() {
-	fmt.Println(IsLower("hello!"))
-	fmt.Println(IsLower("hello"))
-	fmt.Println(IsLower("gb1u3cn]rBD6IWIW(v"))
+	toConcat := []string{"Hello!", " How", " are", " you?"}
+	fmt.Println(StrConcatWith(toConcat, ":"))
 
 }
 
