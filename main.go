@@ -5,30 +5,23 @@ import (
 )
 
 
-func SplitWhitespaces(s string) []string {
-	var words []string
-	wordStart := 0
-
-	for i, ch := range s {
-		if ch == ' ' || ch == '\t' || ch == '\n' {
-			if i > wordStart {
-				words = append(words, s[wordStart:i])
-			}
-			wordStart = i + 1
-		}
+func StrSplitBy(s, sep string) []string {
+	var result []string
+	for i, char := range s {
+		if string(char) == sep {
+            result = append(result, s[:i])
+            s = s[i+1:]
+        }
 	}
-
-	// Add the last word (if any)
-	if wordStart < len(s) {
-		words = append(words, s[wordStart:])
-	}
-
-	return words
+	result = append(result, s)
+	return result
 }
 
 
 func main() {
-	fmt.Println(SplitWhitespaces("Hello how are you?"))
+	s := "HelloHAhowHAareHAyou?"
+
+	fmt.Println(StrSplitBy(s, "H"))
 
 }
 
