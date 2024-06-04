@@ -1,7 +1,7 @@
 package sprint
 
 func NRune(s string, i int) rune {
-	picked = append(s[:i], s[i:]...)
-	runeValue := []rune(picked)[0]
+	a := append(s[:i], s[i+1:]...)
+	runeValue := []rune(a)[0]
 	return runeValue
 }
