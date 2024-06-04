@@ -4,16 +4,18 @@ import (
 	"fmt"
 )
 
-func NRune(s string, i int) rune {
-
-	runeValue := []rune(s)[i]
-	return runeValue
+func StrLength(s string) []int {
+runes := len([]rune(s)) //counting runes
+bytes := len(s) //counting bytes
+runesInt:= int(runes)
+var result []int
+result = append(result, runesInt, bytes)
+return result
 }
 
 
-
 func main() {
-	fmt.Println(NRune("abcde", 3))
+	fmt.Println(StrLength("Hello World!"))
 
 }
 
