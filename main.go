@@ -7,7 +7,7 @@ import (
 func IsLower(s string) bool {
  var result bool
 	for _, r := range s { //translate the whole string into runes
-	if r >= 97 && r <= 123 {
+	if r >= 98 && r <= 123 {
 		result =true
 	} else {
 		result =false
@@ -20,6 +20,7 @@ return result
 func main() {
 	fmt.Println(IsLower("hello!"))
 	fmt.Println(IsLower("hello"))
+	fmt.Println(IsLower("wzvbTxoY9lE3g5iumRdNXz4}4H%PWR7W]4qCQsdAh)xa"))
 
 }
 
