@@ -6,14 +6,22 @@ import (
 
 
 func SubstrIndex(s string, toFind string) int {
-	sum := 0
-	charToFind := rune(toFind[])
-	for i, char := range s {
-		if char	== charToFind {
-			sum += int(i)
+	lenS := len(s)
+	lenToFind := len(toFind)
+
+	if lenToFind == 0 {
+		return 0 // Empty substring is considered to be found at the beginning
+	}
+	if lenToFind > lenS {
+		return -1 // If the substring is longer than the string, it cannot be found
+	}
+
+	for i := 0; i <= lenS-lenToFind; i++ {
+		if s[i:i+lenToFind] == toFind {
+			return i
 		}
 	}
-	return sum
+	return -1 // If the substring is not found
 }
 
 
