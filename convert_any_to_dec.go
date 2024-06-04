@@ -1,5 +1,10 @@
 package sprint
 
+import (
+	"fmt"
+	"strings"
+)
+
 // Function to convert a numeric string s from a given base to an integer
 func ConvertAnyToDec(s string, base string) int {
 	// Check if the base is valid
