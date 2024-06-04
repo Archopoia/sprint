@@ -1,6 +1,9 @@
 package sprint
 
 func StrSplitBy(s, sep string) []string {
+		if s == "" {
+		return []string{}
+	}
 	var words []string
 	sepLen := len(sep) // Length of the separator.
 	wordStart := 0 //Start index of the current word.
