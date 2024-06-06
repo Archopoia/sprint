@@ -6,31 +6,43 @@ import (
 
 
 
-func SplitWhitespaces(s string) []string {
-var finalArray []string
-var currentWord string
+func StrSplitBy(s, sep string) []string {
+	var finalArray []string
+	currentWord := ""
+	skip := 0 // To skip over the separator length in the range loop
 
-	for _, ch := range s {
-		switch ch {
-			case ' ', '\n', '\t':
-				finalArray = append(finalArray, currentWord)
-				currentWord = ""
-			default:
-				currentWord += string(ch)
+	for i, ch := range s {
+		switch {
+
+		case skip > 0:
+			skip--
+
+		// Check if the substring from current index matches the separator
+		case i+len(sep) <= len(s) && s[i:i+len(sep)] == sep:
+			finalArray = append(finalArray, currentWord) // Append the current word to the final array
+			currentWord = "" // Reset the current word to start a new one
+			skip = len(sep) - 1 // Set skip to length of separator - 1 because range loop will increment by 1
+
+		default:
+			currentWord += string(ch) // Add the current character to the current word
 		}
 	}
-	// Handling the final word
+
+	// Append the last word after the loop
 	if currentWord != "" {
-	finalArray = append(finalArray, currentWord)
+		finalArray = append(finalArray, currentWord) // Append the last word to the final array
+	}
+
+	if s == "" {
+		return []string{}
 	}
 
 	return finalArray
 }
 
-
 func main() {
-
-	fmt.Println(SplitWhitespaces("Hello! How are you? How+are+things+4you?"))
+	s := "HelloHAhowHAareHAyou?"
+	fmt.Println(StrSplitBy(s, "HA"))
 
 }
 
