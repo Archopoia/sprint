@@ -25,7 +25,7 @@ func MakePoint(x, y float32, text string) Point {
 
 // PointText returns a new Point with the text formatted as "Text at (X, Y)"
 func PointText(p Point) Point {
-    formattedText := fmt.Sprintf("Text at (%.2f, %.2f)", p.X, p.Y)
+    formattedText := fmt.Sprintf("Text at (%f, %f)", p.X, p.Y)
     return Point{
         X:    p.X,
         Y:    p.Y,
