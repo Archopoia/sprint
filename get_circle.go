@@ -12,7 +12,7 @@ func GetCircle(r float32) Circle {
     return Circle{
         Radius:	r,
         Diameter:	2*r,
-        Area:	3.14*r,
+        Area:	3.14*r*r,
 		Perimeter:	2*3.14*r,
     }
 }
