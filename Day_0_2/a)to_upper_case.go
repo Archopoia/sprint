@@ -4,7 +4,7 @@ func ToUpperCase(s string) string {
 	var result string
 	for _, r := range s {
 		if r >= 'a' && r <= 'z' {
-			result += string(r - ('a' - 'A'))
+			result += string(r - 32) // Turn it into uppercase
 		} else {
 			result += string(r)
 		}
