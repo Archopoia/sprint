@@ -24,40 +24,40 @@ func StrSplitBy(s, sep string) []string {
 }
 
 
-func StrSplitBy(s, sep string) []string {
-	if s == "" {
-		return []string{}
-	}
-	var finalArray []string
-	sepLen := len(sep) // Length of the separator.
-	currentWord := ""
-	skip := 0 // To skip over the separator length in the range loop
+// func StrSplitBy(s, sep string) []string {
+// 	if s == "" {
+// 		return []string{}
+// 	}
+// 	var finalArray []string
+// 	sepLen := len(sep) // Length of the separator.
+// 	currentWord := ""
+// 	skip := 0 // To skip over the separator length in the range loop
 
-	for i, ch := range s {
-		if skip > 0 {
-			skip--
-			continue
-		}
+// 	for i, ch := range s {
+// 		if skip > 0 {
+// 			skip--
+// 			continue
+// 		}
 
-		switch {
-		// Check if the substring from current index matches the separator
-		case i+sepLen <= len(s) && s[i:i+sepLen] == sep:
-			finalArray = append(finalArray, currentWord) // Append the current word to the final array
-			currentWord = "" // Reset the current word to start a new one
-			skip = sepLen - 1 // Set skip to length of separator - 1 because range loop will increment by 1
+// 		switch {
+// 		// Check if the substring from current index matches the separator
+// 		case i+sepLen <= len(s) && s[i:i+sepLen] == sep:
+// 			finalArray = append(finalArray, currentWord) // Append the current word to the final array
+// 			currentWord = "" // Reset the current word to start a new one
+// 			skip = sepLen - 1 // Set skip to length of separator - 1 because range loop will increment by 1
 
-		default:
-			currentWord += string(ch) // Add the current character to the current word
-		}
-	}
+// 		default:
+// 			currentWord += string(ch) // Add the current character to the current word
+// 		}
+// 	}
 
-	// Append the last word after the loop
-	if currentWord != "" {
-		finalArray = append(finalArray, currentWord) // Append the last word to the final array
-	}
+// 	// Append the last word after the loop
+// 	if currentWord != "" {
+// 		finalArray = append(finalArray, currentWord) // Append the last word to the final array
+// 	}
 
-	return finalArray
-}
+// 	return finalArray
+// }
 
 
 
