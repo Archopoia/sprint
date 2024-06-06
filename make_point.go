@@ -1,4 +1,4 @@
-package sprint
+package main
 
 
 // Define the Point structure with its data
@@ -9,7 +9,7 @@ type Point struct {
 }
 
 // MakePoint returns Point
-func MakePoint(x, y float32, text string) Point {
+func main(x, y float32, text string) Point {
     return Point{
         X:    x,
         Y:    y,
