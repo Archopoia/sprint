@@ -18,13 +18,11 @@ func NbrBase(n int, base string) string {
 		n = -n // Work with the absolute value of n
 	}
 
-	baseLen := len(base) // Length of the base string
-
 	// Convert the number to the specified base
 	for n > 0 {
-		remainder := n % baseLen // Get the remainder of n divided by base length
+		remainder := n % len(base) // Get the remainder of n divided by base length
 		result = string(base[remainder]) + result // Prepend the corresponding base character to the result
-		n /= baseLen // Update n to be the quotient of n divided by base length
+		n /= len(base) // Update n to be the quotient of n divided by base length
 	}
 
 	if isNegative {
@@ -48,7 +46,7 @@ func isValidBase(base string) bool {
 			return false
 		}
 		// Check for unique characters
-		if uniqueChars[char] {
+		if uniqueChars[char] {//is true
 			return false
 		}
 		uniqueChars[char] = true
