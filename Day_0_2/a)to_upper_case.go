@@ -2,11 +2,11 @@ package sprint
 
 func ToUpperCase(s string) string {
 	var result string
-	for _, r := range s {
-		if r >= 'a' && r <= 'z' {
-			result += string(r - 32) // Turn it into uppercase
+	for _, v := range s {
+		if v >= 'a' && v <= 'z' {
+			result += string(v - 32) // Turn it into uppercase
 		} else {
-			result += string(r)
+			result += string(v)
 		}
 	}
 	return result

@@ -6,43 +6,32 @@ import (
 
 
 
-func StrSplitBy(s, sep string) []string {
-	var finalArray []string
-	currentWord := ""
-	skip := 0 // To skip over the separator length in the range loop
+func SplitWhitespaces(s string) []string {
+    var finalArray []string	// This will hold the final list of words
+    var currentWord string	// This is a temporary variable to build the current word
 
-	for i, ch := range s {
-		switch {
+    // Loop through each character in the input string 's'
+    for _, ch := range s {
+        // Use a switch statement to determine what to do with the current character 'ch'
+        switch ch {
+        case ' ', '\n', '\t':
+            finalArray = append(finalArray, currentWord) // Append the current word to the final array
+            currentWord = ""	// Reset the current word to start a new one
+        default:
+            currentWord += string(ch) // If 'ch' is not a whitespace, add it to the current word
+        }
+    }
 
-		case skip > 0:
-			skip--
+    // After the loop, check if there's any remaining word to add
+    if currentWord != "" {
+        finalArray = append(finalArray, currentWord)  // Append the last word to the final array
+    }
 
-		// Check if the substring from current index matches the separator
-		case i+len(sep) <= len(s) && s[i:i+len(sep)] == sep:
-			finalArray = append(finalArray, currentWord) // Append the current word to the final array
-			currentWord = "" // Reset the current word to start a new one
-			skip = len(sep) - 1 // Set skip to length of separator - 1 because range loop will increment by 1
-
-		default:
-			currentWord += string(ch) // Add the current character to the current word
-		}
-	}
-
-	// Append the last word after the loop
-	if currentWord != "" {
-		finalArray = append(finalArray, currentWord) // Append the last word to the final array
-	}
-
-	if s == "" {
-		return []string{}
-	}
-
-	return finalArray
+    return finalArray    // Return the final array of words
 }
 
 func main() {
-	s := "HelloHAhowHAareHAyou?"
-	fmt.Println(StrSplitBy(s, "HA"))
+	fmt.Println(SplitWhitespaces("Hello world you are my dream!"))
 
 }
 

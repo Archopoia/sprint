@@ -25,14 +25,12 @@ func ConvertAnyToDec(s string, base string) int {
 		}
 	}
 
-	// Get the length of the base
-	baseLength := len(base)
 	// Initialize the result to 0
 	result := 0
 
 	// Convert the string s to an integer
 	for _, char := range s {
-		result = result*baseLength + baseMap[char] // Calculate the integer value
+		result = result*len(base) + baseMap[char] // Calculate the integer value
 	}
 
 	// Return the resulting integer

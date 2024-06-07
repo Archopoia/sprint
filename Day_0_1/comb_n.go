@@ -5,30 +5,39 @@ import (
 )
 
 
-// generateComb generates combinations recursively and adds them to the result slice.
-func generateComb(start, length int, current string, result *[]string) {
-	// Base case: if the current combination is of the desired length, add it to the result
-	if length == 0 {
-		*result = append(*result, current)
-		return
-	}
-
-	// Recursive case: iterate through digits and build combinations
-	for i := start; i <= 9; i++ {
-		generateComb(i+1, length-1, current+fmt.Sprint(i), result)
-	}
-}
-
-// CombN returns all combinations of length n composed of digits 0-9.
 func CombN(n int) []string {
-	// Initial result slice to hold all combinations
-	var result []string
-
-	// Start the recursive generation with an empty string and the full length n
-	generateComb(0, n, "", &result)
-
-	return result
+    var arr []string
+    //It passes n as the length of combinations,
+    //an empty string "" as the initial combination,
+    //0 as the starting index,
+    // a pointer to the arr slice to store the generated combinations.*******
+    genComb(n, "", 0, &arr)
+    return arr
 }
+
+// n, the length of combinations;
+// current, the current combination being generated;
+// start, the starting index for generating combinations; and arr,
+// a pointer to the slice where the generated combinations will be stored.
+func genComb(n int, current string, start int, arr *[]string) {
+    //Checks if the length of the current combination is equal to n. If it is,
+    //it appends the current combination to the arr slice.
+    if len(current) == n {
+        *arr = append(*arr, current)
+    }
+
+    //Starts a loop from start to 9.
+    //It iterates over possible digits to include in the combination.
+    for i := start; i < 10; i++ {
+        // recall the genComb function to start over with the new values
+        //It appends the current digit i (converted to a string) to the current
+        //increments the starting index i+1 for the next recursive call.
+        genComb(n, current+fmt.Sprint(i), i+1, arr)
+    }
+}
+
+//Overall, the code recursively generates combinations of length n
+//using digits from 0 to 9 and stores them in a slice.
 
 // Recursive Function:
 

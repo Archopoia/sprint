@@ -1,9 +1,8 @@
 package sprint
 
 func SortIntegerTable(table []int) []int {
-	n := len(table) //This is the length of the slice
-	for i := 0; i < n-1; i++ { // runs until the slice's length. In effect for the 1st (i=0), then 2nd (i=1), etc. column...
-		for j := 0; j < n-i-1; j++ { // it compares it with EVERY other numbers
+	for i := 0; i < len(table)-1; i++ { // runs until the slice's length. In effect for the 1st (i=0), then 2nd (i=1), etc. column...
+		for j := 0; j < len(table)-i-1; j++ { // it compares it with EVERY other numbers
 			if table[j] > table[j+1] {//and if it is still greater than the next one...
 				table[j], table[j+1] = table[j+1], table[j]//it pushes it by one step
 			}

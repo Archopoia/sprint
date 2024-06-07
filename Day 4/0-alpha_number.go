@@ -16,7 +16,7 @@ func AlphaNumber(n int) string {
 		remainder := n % 10 //gets the last digit of the number n.
 		char := string('a' + remainder) //converts this digit to the corresponding letter (a-j). The resulting character is added to the front of the result string.
 		result = char + result
-		n /= 10 //removes the last digit from n, effectively shifting the number to the right.
+		n /= 10 //removes the last digit from n, effectively shifting the number to the right. BECAUSE it is an integer, and doesn't count decimals
 	}
 
 	if negative {

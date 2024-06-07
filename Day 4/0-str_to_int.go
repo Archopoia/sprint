@@ -6,24 +6,22 @@ func StrToInt(s string) int {
 	started := false
 
 	for i := 0; i < len(s); i++ {
-		ch := s[i]
-
-		if !started && ch == ' ' {
+		if !started && s[i] == ' ' {
 			continue
 		}
 
-		if ch == '-' || ch == '+' {
+		if s[i] == '-' || s[i] == '+' {
 			if started {
 				return 0
 			}
 			started = true
-			if ch == '-' {
+			if s[i] == '-' {
 				sign = -1
 			}
 			continue
 		}
 
-		if ch < '0' || ch > '9' {
+		if s[i] < '0' || s[i] > '9' {
 			if !started {
 				return 0
 			}
@@ -31,11 +29,12 @@ func StrToInt(s string) int {
 		}
 
 		started = true
-		result = result*10 + int(ch-'0')
+		result = result*10 + int(s[i]-'0')
 	}
 
 	return sign * result
 }
+
 
 
 // First Iteration (i = 0):
