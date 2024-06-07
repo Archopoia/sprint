@@ -10,6 +10,7 @@ func StrSplitBy(s, sep string) []string {
 
 		case skip > 0:
 			skip--
+			//If skip is greater than 0, it decrements skip and skips the current character by not processing it further. This effectively skips over the length of the separator when a match is found.
 
 		// Check if the substring from current index matches the separator
 		case i+len(sep) <= len(s) && s[i:i+len(sep)] == sep:
