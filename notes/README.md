@@ -12,7 +12,7 @@ This command-line tool allows users to manage short single-line notes. Users can
 ## Usage
 
 ```bash
-$ ./notestool [collection_name]
+$ ./notestool [collection_name] ```
 
 Examples
 Creating or Managing a Collection
