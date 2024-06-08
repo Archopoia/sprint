@@ -11,11 +11,14 @@ This command-line tool allows users to manage short single-line notes. Users can
 
 ## Usage
 
-```bash
-$ ./notestool [collection_name] ```
+```
+$ ./notestool [collection_name]
+```
 
-Examples
-Creating or Managing a Collection
+# Examples
+
+## Creating or Managing a Collection
+
 To create or manage a collection named coding_ideas:
 
 $ ./notestool coding_ideas
@@ -23,11 +26,11 @@ If no argument is provided, more than one argument is given, or "help" is provid
 
 $ ./notestool
 Usage: ./notestool [TAG]
+## Tool Menu
 
-
-Tool Menu
 After starting the tool with a valid collection name, you will be greeted and presented with the following menu:
 
+markdown
 Welcome to the notes tool!
 
 Select operation:
@@ -37,44 +40,53 @@ Select operation:
 4. Exit.
 You can perform operations by selecting the corresponding number.
 
-Displaying Notes
+## Displaying Notes
+
 To display all notes in the collection:
 
-
+sql
 Select operation:
 1. Show notes.
 
 Notes:
 001 - note one
 002 - note two
-Adding a Note
+## Adding a Note
+
 To add a new note to the collection:
 
+mathematica
 Select operation:
 2. Add a note.
 
 Enter the note text:
 note three
-Deleting a Note
+## Deleting a Note
+
 To delete a note from the collection by its number:
 
+mathematica
 Select operation:
 3. Delete a note.
 
 Enter the number of note to remove or 0 to cancel:
 3
-Data Storage
+## Data Storage
+
 Each collection is stored as a plain text file named after the collection.
 Notes are stored in separate rows within the file.
 If the collection file does not exist, it will be created.
 Notes persist between runs of the tool, ensuring that your notes are saved and loaded correctly.
-Error Handling
+## Error Handling
+
 The tool handles errors appropriately during file operations, providing feedback to the user if an error occurs while loading or saving notes.
 
-Example Usage Walkthrough
+## Example Usage Walkthrough
+
 Here is an example walkthrough of using the tool with a collection named testtag:
 
 $ ./notestool testtag
+sql
 Welcome to the notes tool!
 
 Select operation:
@@ -137,6 +149,6 @@ Select operation:
 3. Delete a note.
 4. Exit.
 4
+## Conclusion
 
-Conclusion
 The Notes Tool provides a simple and effective way to manage single-line notes from the command line, ensuring your notes are always accessible and easy to manage. By following the instructions and examples provided, you can quickly start using the tool to organize your thoughts and ideas.
