@@ -26,7 +26,9 @@ $ ./notestool coding_ideas
 ```
 If no argument is provided, more than one argument is given, or "help" is provided, the tool will display a brief help message:
 
+```
 $ ./notestool
+```
 Usage: ./notestool [TAG]
 ## Tool Menu
 
@@ -46,7 +48,6 @@ You can perform operations by selecting the corresponding number.
 
 To display all notes in the collection:
 
-sql
 Select operation:
 1. Show notes.
 
@@ -87,8 +88,9 @@ The tool handles errors appropriately during file operations, providing feedback
 
 Here is an example walkthrough of using the tool with a collection named testtag:
 
+```
 $ ./notestool testtag
-sql
+```
 Welcome to the notes tool!
 
 Select operation:
