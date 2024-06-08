@@ -28,8 +28,9 @@ If no argument is provided, more than one argument is given, or "help" is provid
 
 ```
 $ ./notestool
-```
 Usage: ./notestool [TAG]
+```
+
 ## Tool Menu
 
 After starting the tool with a valid collection name, you will be greeted and presented with the following menu:
