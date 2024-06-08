@@ -21,7 +21,8 @@ $ ./notestool [collection_name]
 
 To create or manage a collection named coding_ideas:
 
-```$ ./notestool coding_ideas```
+```$ ./notestool coding_ideas
+```
 If no argument is provided, more than one argument is given, or "help" is provided, the tool will display a brief help message:
 
 $ ./notestool
