@@ -6,7 +6,7 @@ func ToThePowerIterative(n int, power int) int {
 	}
 	result := 1
 	for i := 0; i < power; i++ {
-		result *= n
+		result *= n // we can't use ^
 	}
 	return result
 }
