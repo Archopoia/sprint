@@ -1,10 +1,12 @@
 package sprint
 
 func ToThePowerIterative(n int, power int) int {
-	if power < 0 || n < 0 {
-		// Factorial of a poweregative number is undefined
+	if power < 0 {
 		return 0
 	}
-	return n ^ power
-
+	result := 1
+	for i := 0; i < power; i++ {
+		result *= n
+	}
+	return result
 }
