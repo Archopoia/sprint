@@ -23,5 +23,20 @@ func solve(row int, board *[8]int, results *[]string) {
 		return
 	}
 
+	for col := 0; col < 8; col++ {
+		if isSafe(row, col, board) {
+			board[row] = col
+			solve(row, board, results)
+		}
+	}
+}
 
+func isSafe(row, col int, board *[8]int) bool {
+	for r := 0; r < row; r++ {
+		c := board[r]
+		if c == col || c-r == col-row | c+r == col+row {
+			return false
+		}
+	}
+	return true
 }
