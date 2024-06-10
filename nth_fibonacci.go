@@ -1,5 +1,14 @@
 package sprint
 
 func NthFibonacci(index int) int {
-	return index + NthFibonacci(index-1) + NthFibonacci(index-2)
+    if index < 0 {
+        return -1
+    }
+    if index == 0 {
+        return 0
+    }
+    if index == 1 {
+        return 1
+    }
+    return NthFibonacci(index-1) + NthFibonacci(index-2)
 }
