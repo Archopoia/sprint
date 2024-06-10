@@ -1,8 +1,13 @@
 package sprint
 
 func FactorialIterative(n int) int {
-	if n <= 1 {
+	if n < 0 {
+		// Factorial of a negative number is undefined
 		return 0
+	}
+	if n == 0 {
+		// By definition, 0! is 1
+		return 1
 	}
 	return n * FactorialIterative(n-1)
 
