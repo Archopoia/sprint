@@ -2,13 +2,16 @@ package sprint
 
 
 func IsPrime(n int) bool {
-if n % n == 1 {
+    if n <= 1 {
+        return false
+    }
+    if n <= 3 {
+        return true
+    }
+    if n%2 == 0 || n%3 == 0 {
+        return false
+    }
 	return true
-} else if n == 1 {
-	return false
-} else {
-	return false
-}
 
 
 }
