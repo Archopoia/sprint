@@ -26,7 +26,7 @@ func solve(row int, board *[8]int, results *[]string) {
 	for col := 0; col < 8; col++ {
 		if isSafe(row, col, board) {
 			board[row] = col
-			solve(row, board, results)
+			solve(row+1, board, results)
 		}
 	}
 }
