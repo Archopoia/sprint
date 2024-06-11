@@ -38,5 +38,5 @@ func IsSorted(f func(a, b string) int, arr []string) bool {
 		}
 	}
 
-	return isAscending && isDescending // Return true if sorted in either order
+	return isAscending || isDescending // Return true if sorted in either order
 }
