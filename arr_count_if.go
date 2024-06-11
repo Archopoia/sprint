@@ -1,3 +1,4 @@
+package sprint
 
 func IsLower(s string) bool {
 	for _, v := range s {
