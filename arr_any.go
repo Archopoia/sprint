@@ -41,6 +41,7 @@ func IsAlphanumeric(s string) bool {
 	return true
 }
 
+// ArrAny returns true if at least one element in the slice, when passed through the function f, returns true
 func ArrAny(f func(string) bool, a []string) bool {
 	for _, v := range a {
 		if f(v) {
