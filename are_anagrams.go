@@ -5,11 +5,11 @@ import (
 	"strings"
 )
 
-// Function to check if two strings are anagrams (improved version)
+// Function to check if two strings are anagrams
 func AreAnagrams(str1, str2 string) bool {
 	// Convert both strings to lowercase and remove spaces
-	str1 = strings.ToLower(strings.Replace(str1, " ", "", -1))
-	str2 = strings.ToLower(strings.Replace(str2, " ", "", -1))
+	str1 = strings.ToLower(strings.ReplaceAll(str1, " ", ""))
+	str2 = strings.ToLower(strings.ReplaceAll(str2, " ", ""))
 
 	// Check if the lengths are the same
 	if len(str1) != len(str2) {
@@ -25,3 +25,4 @@ func AreAnagrams(str1, str2 string) bool {
 	// Check if sorted characters of both strings are the same
 	return strings.Join(sortedStr1, "") == strings.Join(sortedStr2, "")
 }
+
