@@ -1,6 +1,5 @@
 package sprint
 
-
 func RemoveDuplicates(arr []int) []int {
     // Initialize a map to track seen elements
     seen := make(map[int]bool)
@@ -8,13 +7,13 @@ func RemoveDuplicates(arr []int) []int {
     result := []int{}
 
     // Iterate over the input array
-    for i := 0; i < len(arr); i++ {
+    for _, value := range arr {
         // Check if the element is in the map
-        if !seen[arr[i]] {
+        if !seen[value] {
             // Add element to the result slice
-            result = append(result, arr[i])
+            result = append(result, value)
             // Mark the element as seen
-            seen[arr[i]] = true
+            seen[value] = true
         }
     }
 
