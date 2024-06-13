@@ -5,13 +5,14 @@ func BalancedParentheses(input string) bool {
 	for _, char := range input {
 		if char == '(' || char == '[' || char == '{' {
 			stack = append(stack, char)
-		} else if char == ')' && len(stack) > 0 && stack[len(stack)-1] == '(' {
-			stack = stack[:len(stack)-1]
-		} else if char == ']' && len(stack) > 0 && stack[len(stack)-1] == '[' {
-			stack = stack[:len(stack)-1]
-		} else if char == '}' && len(stack) > 0 && stack[len(stack)-1] == '{' {
-			stack = stack[:len(stack)-1]
-		} else {
+		} else if (char == ')' || char == ']' || char == '}') && len(stack) > 0 {
+			top := stack[len(stack)-1]
+			if (char == ')' && top == '(') || (char == ']' && top == '[') || (char == '}' && top == '{') {
+				stack = stack[:len(stack)-1]
+			} else {
+				return false
+			}
+		} else if char == ')' || char == ']' || char == '}' {
 			return false
 		}
 	}
