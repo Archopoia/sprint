@@ -1,18 +1,25 @@
 package sprint
 
 func Payout(amount int, denominations []int) (payout []int) {
-	// Loop through the denominations in a custom sorted order (descending)
-	for i := len(denominations) - 1; i >= 0; i-- {
-		// Set current denomination
-		denomination := denominations[i]
-		// While the amount is greater than or equal to the denomination
-		for amount >= denomination {
-			payout = append(payout, denomination) // Add the denomination to the payout
-			amount -= denomination                 // Subtract the denomination from the amount
+	// Sort the denominations in descending order manually
+	for i := 0; i < len(denominations); i++ {
+		for j := i + 1; j < len(denominations); j++ {
+			if denominations[i] < denominations[j] {
+				denominations[i], denominations[j] = denominations[j], denominations[i]
+			}
 		}
 	}
 
-	// If the amount is not zero, return an empty array (payout is not possible).
+	// Iterate through sorted denominations
+	for _, denomination := range denominations {
+		// While the amount is greater than or equal to the denomination
+		for amount >= denomination {
+			payout = append(payout, denomination) // Add the denomination to the payout
+			amount -= denomination                // Subtract the denomination from the amount
+		}
+	}
+
+	// If the amount is not zero, return an empty array (payout is not possible)
 	if amount != 0 {
 		return []int{}
 	}
