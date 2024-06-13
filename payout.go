@@ -12,7 +12,7 @@ func Payout(amount int, denominations []int) (payout []int) {
 		}
 	}
 
-	// If the amount is not zero, return an empty array (payout is not possible)
+	// If the amount is not zero, return an empty array (payout is not possible).
 	if amount != 0 {
 		return []int{}
 	}
