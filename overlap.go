@@ -1,14 +1,21 @@
 package sprint
 
 func Overlap(arr1, arr2 []int) []int {
+    elementCount := make(map[int]int)
     var result []int
-    for i := 0; i < len(arr1); i++ {
-        for j := 0; j < len(arr2); j++ {
-            if arr1[i] == arr2[j] {
-                result = append(result, arr1[i])
-                break
-            }
+
+    // Count occurrences of each element in arr1
+    for _, num := range arr1 {
+        elementCount[num]++
+    }
+
+    // Find common elements based on arr2 and count in elementCount
+    for _, num := range arr2 {
+        if count, found := elementCount[num]; found && count > 0 {
+            result = append(result, num)
+            elementCount[num]--
         }
     }
+
     return result
 }
