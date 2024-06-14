@@ -17,5 +17,14 @@ func Overlap(arr1, arr2 []int) []int {
         }
     }
 
+    // Sort the result array using a simple sorting algorithm (e.g., bubble sort)
+    for i := 0; i < len(result); i++ {
+        for j := 0; j < len(result)-i-1; j++ {
+            if result[j] > result[j+1] {
+                result[j], result[j+1] = result[j+1], result[j]
+            }
+        }
+    }
+
     return result
 }
