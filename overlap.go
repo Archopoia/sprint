@@ -2,7 +2,7 @@ package sprint
 
 func Overlap(arr1, arr2 []int) []int {
     elementCount := make(map[int]int)
-    var result []int
+    result := []int{} // Initialize result as an empty array
 
     // Count occurrences of each element in arr1
     for _, num := range arr1 {
@@ -24,6 +24,11 @@ func Overlap(arr1, arr2 []int) []int {
                 result[j], result[j+1] = result[j+1], result[j]
             }
         }
+    }
+
+    // Explicitly return an empty array if no common elements are found
+    if len(result) == 0 {
+        return []int{}
     }
 
     return result
