@@ -1,13 +1,15 @@
 package sprint
-
 func TransposeMatrix(matrix [][]int) [][]int {
-    var transposed [][]int
-    for i := 0; i < len(matrix); i++ {
-        var row []int
-        for j := 0; j < len(matrix[i]); j++ {
-            row = append(row, matrix[j][i])
+    rows := len(matrix)
+    cols := len(matrix[0])
+    transposed := make([][]int, cols)
+
+    for i := 0; i < cols; i++ {
+        transposed[i] = make([]int, rows)
+        for j := 0; j < rows; j++ {
+            transposed[i][j] = matrix[j][i]
         }
-        transposed = append(transposed, row)
     }
+
     return transposed
 }
