@@ -1,12 +1,13 @@
 package sprint
 
 func DigitalRoot(n int) int {
-	num := n
-	sum := n
-	for num > 0 {
-		digit := num % 10
-		sum += digit
-		num /= 10
+	for n >= 10 {
+		sum := 0
+		for n > 0 {
+			sum += n % 10
+			n /= 10
+		}
+		n = sum
 	}
-	return sum
+	return n
 }
