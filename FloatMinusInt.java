@@ -1,3 +1,5 @@
+package sprint;
+
 public class FloatMinusInt {
     public double subtractIntFromDoubleAndReturnDouble(double floating, int integer) {
         return floating - integer; // Implicit casting
