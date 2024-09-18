@@ -11,9 +11,10 @@ public class BasicCalc {
           case '*':
               return a * b;
           case '/':
-              if (b == 0) return 0; // Handle / by zero
+              if (b == 0) return 0; // Handle division by zero
               return a / b;
           case '%':
+              if (b == 0) return 0; // Handle modulo by zero
               return a % b;
           default:
               return 0; // Invalid
