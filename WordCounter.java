@@ -6,11 +6,12 @@ public class WordCounter {
             return 0; // Handle empty or null input
         }
 
-        String[] words = sentence.split("\\s+"); // Split by whitespace
+        // Use regex to match words consisting only of letters
+        String[] words = sentence.trim().split("[^a-zA-Z]+"); // Split by non-letter characters
         int count = 0;
 
         for (String word : words) {
-            if (word.chars().allMatch(Character::isLetter)) { // Check if all characters are letters
+            if (!word.isEmpty()) { // Check for non-empty words
                 count++;
             }
         }
