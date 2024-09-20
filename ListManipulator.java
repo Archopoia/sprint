@@ -9,8 +9,12 @@ public class ListManipulator {
             // Remove the last element
             list.remove(list.size() - 1);
 
-            // Set the new last element with the size info
-            list.set(list.size() - 1, "The size of the list is " + list.size());
+            // Check if the list is not empty after removal to avoid
+            // IndexOutOfBoundsException
+            if (!list.isEmpty()) {
+                // Set the new last element with the size info
+                list.set(list.size() - 1, "The size of the list is " + list.size());
+            }
         }
 
         // Add "last" to the end of the list
