@@ -21,8 +21,14 @@ public class ArrayModifier {
             index2 = list.size() - 1;
         }
 
-        // Remove elements between index1 and index2 (inclusive of index1, exclusive of index2)
-        list.subList(index1, index2 + 1).clear(); // Updated to include index2
+        // If index1 is equal to index2, remove only the element at index1
+        if (index1 == index2) {
+            list.remove(index1);
+        } else {
+            // Remove elements between index1 and index2 (inclusive of index1, exclusive of index2)
+            list.subList(index1, index2 + 1).clear(); // Updated to include index2
+        }
+
         return list;
     }
 }
