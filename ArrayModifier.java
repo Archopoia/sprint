@@ -26,7 +26,7 @@ public class ArrayModifier {
             list.remove(index1);
         } else {
             // Remove elements between index1 and index2 (inclusive of index1, exclusive of index2)
-            list.subList(index1, index2 + 1).clear(); // Updated to include index2
+            list.subList(index1, index2).clear(); // Corrected to exclude index2
         }
 
         return list;
