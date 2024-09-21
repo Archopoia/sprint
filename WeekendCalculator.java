@@ -1,16 +1,17 @@
 package sprint;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
+import java.time.DayOfWeek;
 
 public class WeekendCalculator {
     public long countWeekendDays(LocalDate startDate, LocalDate endDate) {
         long weekendDays = 0;
         LocalDate currentDate = startDate;
 
+        // Ensure the loop runs from startDate to endDate
         while (!currentDate.isAfter(endDate)) {
-            if (currentDate.getDayOfWeek().equals(LocalDate.of(currentDate.getYear(), currentDate.getMonth(), 1).getDayOfWeek()) || 
-                currentDate.getDayOfWeek().equals(LocalDate.of(currentDate.getYear(), currentDate.getMonth(), 2).getDayOfWeek())) {
+            // Check if the current date is Saturday or Sunday
+            if (currentDate.getDayOfWeek() == DayOfWeek.SATURDAY || currentDate.getDayOfWeek() == DayOfWeek.SUNDAY) {
                 weekendDays++;
             }
             currentDate = currentDate.plusDays(1);
