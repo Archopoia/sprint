@@ -1,5 +1,5 @@
 package sprint;
-//
+
 public class RecursivePalindrome {
     public boolean isPalindrome(String str) {
         if (str == null) {
@@ -19,5 +19,3 @@ public class RecursivePalindrome {
         return isPalindromeHelper(str, start + 1, end - 1);
     }
 }
-```
-In the code above, the `isPalindrome` method takes a string as input, removes non-alphanumeric characters and converts the string to lowercase. Then it calls the `isPalindromeHelper` method which is a recursive function that checks if the string is a palindrome by comparing characters from the start and end of the string. The main class in the Usage section is used to test the `isPalindrome` method with different inputs.
